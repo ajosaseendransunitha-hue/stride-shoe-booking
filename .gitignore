@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Local SQLite database & WAL files
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.db-journal
+
+# Environment variables
+.env
+.env.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

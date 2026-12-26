@@ -1,0 +1,23 @@
+{
+  "name": "stride-shoe-booking",
+  "version": "1.0.0",
+  "description": "Full-stack shoe booking & try-on reservation platform built with Node.js, SQLite, and a GitHub Pages-ready frontend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "node --watch --disable-warning=ExperimentalWarning server.js",
+    "check": "node --check server.js && node --check db.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "keywords": [
+    "shoe-booking",
+    "full-stack",
+    "nodejs",
+    "sqlite",
+    "ecommerce",
+    "github-pages"
+  ],
+  "license": "MIT"
+}

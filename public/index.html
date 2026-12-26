@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STRIDE — Shoe Booking & Fitting Studio</title>
+  <meta name="description" content="Reserve limited footwear drops, book in-store fitting appointments, and manage your shoe bookings seamlessly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141414'/%3E%3Cpath d='M7 21h18l-2-6-6 2-5-5-5 9z' fill='%23d94f2b'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#catalog" class="brand" data-nav="catalog">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M3 17.5h18l-2.1-5.8-5.4 1.8L8.2 8 3 17.5Z" fill="currentColor" />
+            <rect x="3" y="19" width="18" height="2" rx="1" fill="#d94f2b" />
+          </svg>
+        </span>
+        <span class="brand-word">STRIDE</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-link active" data-nav="catalog">Collection</button>
+        <button type="button" class="nav-link" data-nav="bookings">
+          My Bookings
+          <span class="nav-badge hidden" id="navBookingCount">0</span>
+        </button>
+        <button type="button" class="nav-link hidden" data-nav="admin" id="navAdminBtn">Admin</button>
+      </nav>
+
+      <div class="header-actions">
+        <span class="mode-pill" id="modePill" title="Connection mode">
+          <span class="mode-dot"></span>
+          <span id="modeLabel">Connecting…</span>
+        </span>
+        <button type="button" class="btn btn-ghost btn-sm" id="authBtn">Sign In</button>
+        <div class="user-menu hidden" id="userMenu">
+          <button type="button" class="user-chip" id="userChip" title="Account">
+            <span class="avatar" id="userAvatar">A</span>
+            <span class="user-name" id="userName">Account</span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">Sign Out</button>
+        </div>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="7" x2="21" y2="7"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="17" x2="21" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-nav hidden" id="mobileNav">
+      <button type="button" class="mobile-nav-link" data-nav="catalog">Collection</button>
+      <button type="button" class="mobile-nav-link" data-nav="bookings">My Bookings</button>
+      <button type="button" class="mobile-nav-link hidden" data-nav="admin" id="mobileAdminBtn">Admin Dashboard</button>
+      <div class="mobile-nav-footer">
+        <span class="mode-pill" id="mobileModePill">
+          <span class="mode-dot"></span>
+          <span id="mobileModeLabel">Connecting…</span>
+        </span>
+        <button type="button" class="btn btn-primary btn-sm" id="mobileAuthBtn">Sign In</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== CATALOG VIEW ===================== -->
+    <section id="view-catalog" class="view">
+      <!-- Editorial Hero -->
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">SEASON 04 &bull; FITTING STUDIO &amp; RESERVATIONS</p>
+            <h1>Book your pair.<br />Step in on your time.</h1>
+            <p class="hero-sub">
+              Reserve limited silhouettes online, schedule a private in-store fitting across three flagship studios, or hold your size for same-day pickup.
+            </p>
+            <div class="hero-cta">
+              <a href="#collection" class="btn btn-primary btn-lg">Explore Collection</a>
+              <button type="button" class="btn btn-outline btn-lg" id="heroQuickBookBtn">Book a Try-On</button>
+            </div>
+            <div class="hero-metrics">
+              <div>
+                <strong>6</strong>
+                <span>Studio models</span>
+              </div>
+              <div>
+                <strong>3</strong>
+                <span>Fitting studios</span>
+              </div>
+              <div>
+                <strong>Free</strong>
+                <span>48-hr size hold</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-card">
+              <img src="images/hero-sneaker.jpg" alt="STRIDE flagship Aero Pulse Carbon running sneaker" />
+              <div class="hero-float-card">
+                <div>
+                  <span class="float-label">Limited Drop</span>
+                  <strong>STRIDE Proto 04</strong>
+                </div>
+                <div class="float-price-col">
+                  <span class="float-price">$229</span>
+                  <button type="button" class="float-book-link" id="heroFeaturedBtn">Book size &rarr;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Works Strip -->
+      <div class="steps-strip">
+        <div class="container steps-grid">
+          <div class="step-item">
+            <span class="step-num">01</span>
+            <div>
+              <h3>Pick your silhouette</h3>
+              <p>Filter live stock by category, price, and exact US shoe size.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">02</span>
+            <div>
+              <h3>Reserve or try on</h3>
+              <p>Choose an in-store fitting slot, 48-hour hold, or express pickup.</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">03</span>
+            <div>
+              <h3>Instant confirmation</h3>
+              <p>Receive a booking code to reschedule or cancel anytime online.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filterable Shoe Catalog -->
+      <div class="container catalog-section" id="collection">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">LIVE INVENTORY</p>
+            <h2>The Collection</h2>
+          </div>
+          <p class="results-count" id="resultsCount">Showing 6 models</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="category-chips" role="tablist" aria-label="Filter by category">
+            <button type="button" class="chip active" data-category="All">All</button>
+            <button type="button" class="chip" data-category="Running">Running</button>
+            <button type="button" class="chip" data-category="Lifestyle">Lifestyle</button>
+            <button type="button" class="chip" data-category="Basketball">Basketball</button>
+            <button type="button" class="chip" data-category="Formal">Formal</button>
+          </div>
+
+          <div class="filter-controls">
+            <div class="search-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
+              </svg>
+              <input type="search" id="searchInput" placeholder="Search model or brand…" aria-label="Search shoes" />
+            </div>
+
+            <select id="sizeFilter" aria-label="Filter by US size">
+              <option value="">Any US Size</option>
+              <option value="6">US 6</option>
+              <option value="7">US 7</option>
+              <option value="8">US 8</option>
+              <option value="9">US 9</option>
+              <option value="10">US 10</option>
+              <option value="11">US 11</option>
+              <option value="12">US 12</option>
+              <option value="13">US 13</option>
+            </select>
+
+            <select id="sortSelect" aria-label="Sort shoes">
+              <option value="featured">Sort: Featured</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="shoe-grid" id="shoeGrid" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="empty-state hidden" id="catalogEmpty">
+          <h3>No shoes match your filters</h3>
+          <p>Try clearing your search or picking a different US size.</p>
+          <button type="button" class="btn btn-outline" id="resetFiltersBtn">Reset Filters</button>
+        </div>
+      </div>
+
+      <!-- Studio Locations -->
+      <div class="locations-section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">VISIT &amp; FITTING</p>
+              <h2>Three Flagship Studios</h2>
+            </div>
+          </div>
+          <div class="locations-grid">
+            <article class="location-card">
+              <span class="loc-tag">Flagship</span>
+              <h3>SoHo Flagship Studio</h3>
+              <p>142 Mercer Street, New York &bull; Open daily 10:00 – 20:00</p>
+              <span class="loc-meta">3D gait scan &bull; Same-day hold</span>
+            </article>
+            <article class="location-card">
+              <span class="loc-tag">Lounge</span>
+              <h3>Downtown Fitting Lounge</h3>
+              <p>88 Crosby Plaza, Suite 2B &bull; Mon–Sat 10:30 – 19:30</p>
+              <span class="loc-meta">Private 30-min styling sessions</span>
+            </article>
+            <article class="location-card">
+              <span class="loc-tag">Express</span>
+              <h3>Midtown Sneaker Hub</h3>
+              <p>510 Lexington Ave &bull; Open daily 09:30 – 20:30</p>
+              <span class="loc-meta">Curbside &amp; locker pickup</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MY BOOKINGS VIEW ===================== -->
+    <section id="view-bookings" class="view hidden">
+      <div class="container page-section">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">RESERVATIONS</p>
+            <h1>My Bookings</h1>
+            <p class="page-sub">Track upcoming try-on appointments, reschedule your time slot, or look up a guest booking code.</p>
+          </div>
+          <button type="button" class="btn btn-primary" data-nav="catalog">+ New Booking</button>
+        </div>
+
+        <!-- Lookup by Code -->
+        <form class="lookup-card" id="lookupForm">
+          <div class="lookup-fields">
+            <div class="field">
+              <label for="lookupCode">Booking Code</label>
+              <input type="text" id="lookupCode" placeholder="e.g. STR-4821AX" required />
+            </div>
+            <div class="field">
+              <label for="lookupEmail">Email (optional)</label>
+              <input type="email" id="lookupEmail" placeholder="you@example.com" />
+            </div>
+            <button type="submit" class="btn btn-outline lookup-btn">Find Booking</button>
+          </div>
+          <p class="lookup-hint" id="lookupHint">
+            Signed-in accounts see all bookings automatically. Guest shoppers can look up any reservation by code.
+          </p>
+        </form>
+
+        <div class="status-tabs" id="bookingStatusTabs">
+          <button type="button" class="chip active" data-bstatus="all">All</button>
+          <button type="button" class="chip" data-bstatus="confirmed">Confirmed</button>
+          <button type="button" class="chip" data-bstatus="pending">Pending</button>
+          <button type="button" class="chip" data-bstatus="completed">Completed</button>
+          <button type="button" class="chip" data-bstatus="cancelled">Cancelled</button>
+        </div>
+
+        <div class="bookings-list" id="bookingsList">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="empty-state hidden" id="bookingsEmpty">
+          <h3 id="bookingsEmptyTitle">No bookings yet</h3>
+          <p id="bookingsEmptyDesc">Sign in with the demo account (alex@stride.store) or reserve a pair from the collection.</p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-primary" data-nav="catalog">Browse Collection</button>
+            <button type="button" class="btn btn-outline" id="emptySignInBtn">Sign In</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ADMIN VIEW ===================== -->
+    <section id="view-admin" class="view hidden">
+      <div class="container page-section">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">STUDIO OPERATIONS</p>
+            <h1>Admin Dashboard</h1>
+            <p class="page-sub">Manage all customer reservations, update booking statuses, add new drops, and adjust live size inventory.</p>
+          </div>
+          <div class="admin-head-actions">
+            <button type="button" class="btn btn-outline" id="refreshAdminBtn">Refresh</button>
+            <button type="button" class="btn btn-primary" id="openAddShoeBtn">+ Add Shoe</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="adminKpis">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Bookings</span>
+            <strong class="kpi-value" id="kpiTotal">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Reserved Value</span>
+            <strong class="kpi-value" id="kpiRevenue">$0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Pending Holds</span>
+            <strong class="kpi-value" id="kpiPending">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Low-Stock Sizes</span>
+            <strong class="kpi-value" id="kpiLowStock">0</strong>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <div class="panel-head">
+            <h2>All Bookings</h2>
+            <select id="adminStatusFilter" aria-label="Filter admin bookings">
+              <option value="all">All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Customer</th>
+                  <th>Shoe &amp; Size</th>
+                  <th>Type</th>
+                  <th>Appointment</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="adminBookingsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <div class="panel-head">
+            <h2>Live Size Inventory</h2>
+            <span class="muted">Click any cell value to update stock count</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table inv-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Category</th>
+                  <th>US 6</th>
+                  <th>US 7</th>
+                  <th>US 8</th>
+                  <th>US 9</th>
+                  <th>US 10</th>
+                  <th>US 11</th>
+                  <th>US 12</th>
+                  <th>US 13</th>
+                </tr>
+              </thead>
+              <tbody id="adminInventoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M3 17.5h18l-2.1-5.8-5.4 1.8L8.2 8 3 17.5Z" fill="currentColor" />
+              <rect x="3" y="19" width="18" height="2" rx="1" fill="#d94f2b" />
+            </svg>
+          </span>
+          <span class="brand-word">STRIDE</span>
+        </div>
+        <p class="footer-note">Full-stack shoe booking platform powered by Node.js + SQLite with seamless GitHub Pages demo support.</p>
+      </div>
+      <div class="footer-demo">
+        <span class="footer-label">Demo Accounts</span>
+        <code>alex@stride.store / Stride@123</code>
+        <code>admin@stride.store / Admin@123</code>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== BOOKING / PRODUCT MODAL ===================== -->
+  <div class="modal-backdrop hidden" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <div class="modal modal-wide">
+      <button type="button" class="modal-close" data-close-modal="bookingModal" aria-label="Close modal">&times;</button>
+      <div class="booking-layout">
+        <div class="booking-preview">
+          <div class="preview-img-wrap">
+            <span class="shoe-badge" id="modalBadge"></span>
+            <img id="modalShoeImg" src="" alt="" />
+          </div>
+          <div class="preview-meta">
+            <div class="preview-brand-row">
+              <span id="modalBrand" class="muted"></span>
+              <span class="rating-pill" id="modalRating"></span>
+            </div>
+            <h2 id="bookingModalTitle"></h2>
+            <p class="modal-price" id="modalPrice"></p>
+            <p class="modal-desc" id="modalDesc"></p>
+            <ul class="feature-list" id="modalFeatures"></ul>
+          </div>
+        </div>
+
+        <form class="booking-form" id="bookingForm">
+          <h3>Reserve or Book Try-On</h3>
+
+          <div class="field">
+            <label>Colorway</label>
+            <div class="colorway-row" id="modalColorways"></div>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label>Select US Size</label>
+              <span class="stock-note" id="selectedSizeStock">Choose a size</span>
+            </div>
+            <div class="size-grid" id="modalSizes"></div>
+          </div>
+
+          <div class="field">
+            <label>Booking Type</label>
+            <div class="segmented" role="radiogroup" aria-label="Booking type">
+              <button type="button" class="seg-btn active" data-btype="try_on">Try-On</button>
+              <button type="button" class="seg-btn" data-btype="reserve">48-hr Hold</button>
+              <button type="button" class="seg-btn" data-btype="pickup">Store Pickup</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="bookingStore">Studio Location</label>
+              <select id="bookingStore" required>
+                <option value="SoHo Flagship Studio">SoHo Flagship Studio</option>
+                <option value="Downtown Fitting Lounge">Downtown Fitting Lounge</option>
+                <option value="Midtown Sneaker Hub">Midtown Sneaker Hub</option>
+              </select>
+            </div>
+            <div class="field field-qty">
+              <label for="bookingQty">Pairs</label>
+              <select id="bookingQty">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="bookingDate">Date</label>
+              <input type="date" id="bookingDate" required />
+            </div>
+            <div class="field">
+              <label for="bookingSlot">Time Slot</label>
+              <select id="bookingSlot" required>
+                <option value="10:30">10:30 AM</option>
+                <option value="11:30">11:30 AM</option>
+                <option value="13:00">1:00 PM</option>
+                <option value="14:00" selected>2:00 PM</option>
+                <option value="15:30">3:30 PM</option>
+                <option value="17:00">5:00 PM</option>
+                <option value="18:30">6:30 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="custName">Full Name</label>
+              <input type="text" id="custName" placeholder="Jordan Taylor" required />
+            </div>
+            <div class="field">
+              <label for="custPhone">Phone</label>
+              <input type="tel" id="custPhone" placeholder="+1 555-0192" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="custEmail">Email Address</label>
+            <input type="email" id="custEmail" placeholder="jordan@example.com" required />
+          </div>
+
+          <div class="field">
+            <label for="custNotes">Fit Notes <span class="muted">(optional)</span></label>
+            <input type="text" id="custNotes" placeholder="Wide fit, bring extra socks, half-size comparison…" />
+          </div>
+
+          <div class="booking-summary">
+            <div>
+              <span class="muted">Estimated Total (pay in studio)</span>
+              <strong id="bookingTotal">$0</strong>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" id="submitBookingBtn">Confirm Booking</button>
+          </div>
+          <p class="form-error hidden" id="bookingError"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== CONFIRMATION MODAL ===================== -->
+  <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal modal-narrow">
+      <button type="button" class="modal-close" data-close-modal="confirmModal" aria-label="Close modal">&times;</button>
+      <div class="confirm-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h2 id="confirmTitle">Booking Confirmed</h2>
+      <p class="confirm-sub">Save your confirmation code to view, reschedule, or manage your reservation anytime.</p>
+      <div class="confirm-code-box">
+        <span class="muted">Booking Code</span>
+        <strong id="confirmCode">STR-000000</strong>
+      </div>
+      <div class="confirm-details" id="confirmDetails"></div>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-outline" data-close-modal="confirmModal">Keep Browsing</button>
+        <button type="button" class="btn btn-primary" id="viewMyBookingsBtn">View My Bookings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== AUTH MODAL ===================== -->
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal modal-narrow">
+      <button type="button" class="modal-close" data-close-modal="authModal" aria-label="Close modal">&times;</button>
+      <h2 id="authModalTitle">Sign In to STRIDE</h2>
+      <p class="auth-sub">Sync your bookings across visits or manage the studio as an admin.</p>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-tab="login">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-tab="register">Create Account</button>
+      </div>
+
+      <form id="authForm">
+        <div class="field hidden" id="authNameField">
+          <label for="authName">Full Name</label>
+          <input type="text" id="authName" placeholder="Alex Rivera" />
+        </div>
+        <div class="field">
+          <label for="authEmail">Email</label>
+          <input type="email" id="authEmail" placeholder="alex@stride.store" required />
+        </div>
+        <div class="field">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" placeholder="Minimum 6 characters" required />
+        </div>
+        <p class="form-error hidden" id="authError"></p>
+        <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn">Sign In</button>
+      </form>
+
+      <div class="demo-login-box">
+        <span class="muted">Quick Demo Sign-In</span>
+        <div class="demo-btn-row">
+          <button type="button" class="btn btn-outline btn-sm" id="demoCustomerBtn">Customer (Alex)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="demoAdminBtn">Admin (Maya)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== RESCHEDULE MODAL ===================== -->
+  <div class="modal-backdrop hidden" id="rescheduleModal" role="dialog" aria-modal="true" aria-labelledby="rescheduleTitle">
+    <div class="modal modal-narrow">
+      <button type="button" class="modal-close" data-close-modal="rescheduleModal" aria-label="Close modal">&times;</button>
+      <h2 id="rescheduleTitle">Reschedule Booking</h2>
+      <p class="auth-sub" id="rescheduleSubtitle"></p>
+      <form id="rescheduleForm">
+        <input type="hidden" id="rescheduleBookingId" />
+        <input type="hidden" id="rescheduleBookingCode" />
+        <div class="field">
+          <label for="rescheduleDate">New Date</label>
+          <input type="date" id="rescheduleDate" required />
+        </div>
+        <div class="field">
+          <label for="rescheduleSlot">New Time Slot</label>
+          <select id="rescheduleSlot" required>
+            <option value="10:30">10:30 AM</option>
+            <option value="11:30">11:30 AM</option>
+            <option value="13:00">1:00 PM</option>
+            <option value="14:00">2:00 PM</option>
+            <option value="15:30">3:30 PM</option>
+            <option value="17:00">5:00 PM</option>
+            <option value="18:30">6:30 PM</option>
+          </select>
+        </div>
+        <p class="form-error hidden" id="rescheduleError"></p>
+        <div class="confirm-actions">
+          <button type="button" class="btn btn-outline" data-close-modal="rescheduleModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== ADD SHOE MODAL (ADMIN) ===================== -->
+  <div class="modal-backdrop hidden" id="addShoeModal" role="dialog" aria-modal="true" aria-labelledby="addShoeTitle">
+    <div class="modal modal-narrow">
+      <button type="button" class="modal-close" data-close-modal="addShoeModal" aria-label="Close modal">&times;</button>
+      <h2 id="addShoeTitle">Add New Shoe Model</h2>
+      <form id="addShoeForm">
+        <div class="field">
+          <label for="newShoeName">Model Name</label>
+          <input type="text" id="newShoeName" placeholder="Velocity Tempo Pro" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="newShoeBrand">Brand</label>
+            <input type="text" id="newShoeBrand" value="STRIDE Lab" required />
+          </div>
+            <div class="field">
+              <label for="newShoeCategory">Category</label>
+              <select id="newShoeCategory">
+                <option value="Running">Running</option>
+                <option value="Lifestyle">Lifestyle</option>
+                <option value="Basketball">Basketball</option>
+                <option value="Formal">Formal</option>
+              </select>
+            </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="newShoePrice">Price (USD)</label>
+            <input type="number" id="newShoePrice" min="20" max="1500" value="175" required />
+          </div>
+          <div class="field">
+            <label for="newShoeStock">Initial Stock / Size</label>
+            <input type="number" id="newShoeStock" min="0" max="50" value="4" required />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="newShoeColor">Primary Colorway</label>
+            <input type="text" id="newShoeColor" value="Obsidian / Bone" required />
+          </div>
+          <div class="field">
+            <label for="newShoeImage">Studio Image</label>
+            <select id="newShoeImage">
+              <option value="images/aero-pulse.jpg">Aero Pulse</option>
+              <option value="images/metro-low.jpg">Metro Low</option>
+              <option value="images/apex-court.jpg">Apex Court</option>
+              <option value="images/hero-sneaker.jpg">Proto 04</option>
+              <option value="images/nova-slip.jpg">Nova Slip</option>
+              <option value="images/kensington-derby.jpg">Kensington Derby</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="newShoeDesc">Short Description</label>
+          <textarea id="newShoeDesc" rows="2" placeholder="Lightweight engineered upper with responsive cushioning."></textarea>
+        </div>
+        <p class="form-error hidden" id="addShoeError"></p>
+        <button type="submit" class="btn btn-primary btn-block">Add to Catalog</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
